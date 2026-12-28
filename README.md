@@ -118,7 +118,7 @@ export VLM_MODEL=Qwen2.5-VL-72B-Instruct
 bash adapilot/scripts/train_adapilot.sh
 ```
 
-### 4. Run inference
+### 4. Run vLLM inference
 
 Use `eval_data/` for evaluation on ten benchmarks of 128 samples each. Point `CKPT_DIR` to the directory containing the `global_step_*` checkpoints.
 
@@ -129,12 +129,6 @@ export DATA_ROOT="$PWD/eval_data"
 export RESULT_ROOT="$PWD/results/eval"
 ```
 
-Choose one inference backend. Both write `$RESULT_ROOT/<dataset>/val_raw_step<step>.json`.
-
-> To compare backends, set a different `RESULT_ROOT` for each run and use the same directory when scoring that run.
-
-#### Option A · vLLM
-
 **vLLM** uses the checkpoint specified by `$CKPT_DIR/latest_checkpointed_iteration.txt`. Set `CUDA_VISIBLE_DEVICES` to match the checkpoint's FSDP rank count.
 
 To run a subset, export `DATASETS_FILTER=DPG-bench,FinMME`.
@@ -143,19 +137,7 @@ To run a subset, export `DATASETS_FILTER=DPG-bench,FinMME`.
 bash adapilot/scripts/inference_vllm.sh
 ```
 
-#### Option B · PyTorch
-
-**PyTorch** loads the Hugging Face checkpoint from `$CKPT_DIR/global_step_<step>/actor/huggingface/` when it contains `config.json`. Set `GLOBAL_STEP` to the checkpoint step you want to evaluate.
-
-To merge FSDP shards, place or symlink the matching verl checkout at `$PROJECT_ROOT/verl` so the launcher can run `verl/scripts/model_merger.py`.
-
-The launcher sets `CUDA_VISIBLE_DEVICES=3,2`. Adjust that line in [inference_torch.sh](adapilot/scripts/inference_torch.sh) if needed.
-
-```bash
-export PROJECT_ROOT="$PWD"
-export GLOBAL_STEP=120
-bash adapilot/scripts/inference_torch.sh
-```
+The launcher writes `$RESULT_ROOT/<dataset>/val_raw_step<step>.json`. Use a separate `RESULT_ROOT` for each run and keep the same path for evaluation.
 
 ### 5. Evaluate the results
 
@@ -166,7 +148,7 @@ export QWEN4_API_BASE=http://localhost:4874
 bash adapilot/eval_score.sh
 ```
 
-The evaluator defaults to `results/eval/` for both backends. If you used a custom `RESULT_ROOT`, export it in the scoring shell before running the command.
+The evaluator defaults to `results/eval/`. If you used a custom `RESULT_ROOT`, export it in the scoring shell before running the command.
 
 The evaluator writes `eval_metrics.json` in each dataset directory and `all_datasets_summary.xlsx` in the results directory.
 
