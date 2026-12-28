@@ -22,12 +22,6 @@ AdaPilot trains a Qwen2.5-VL-7B agent to refine prompts through multi-turn visua
   <img src="figs/framework.png" width="95%" alt="Figure 3. AdaPilot’s feedback loop and reward components"/>
 </div>
 
-**Initial prompts for generation and refinement (Figure 4)**
-
-<div align="center">
-  <img src="figs/initial_prompt.png" width="100%" alt="Phase 1 optimizes the prompt. Phase 2 evaluates the generated image and decides whether to refine it."/>
-</div>
-
 ## Experimental Results
 
 The paper reports results on six in-distribution and four out-of-distribution benchmarks.
@@ -50,12 +44,6 @@ Average scores on in-distribution datasets
 
 <div align="center">
   <img src="figs/id_avg_bar.png" width="80%" alt="In-distribution scores with and without AdaPilot for the same four generators"/>
-</div>
-
-**Scores across three rounds on all ten benchmarks (Figure 7)**
-
-<div align="center">
-  <img src="figs/rounds.png" width="100%" alt="AdaPilot scores by round. Stars and dashed lines mark the best-of-N baseline."/>
 </div>
 
 **Comparison with baselines.** The prompt asks for a balloon on the right of a butterfly.
