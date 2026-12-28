@@ -22,11 +22,11 @@ AdaPilot trains a Qwen2.5-VL-7B agent to refine prompts through multi-turn visua
   <img src="figs/framework.png" width="95%" alt="Figure 3. AdaPilot’s feedback loop and reward components"/>
 </div>
 
-<details>
-<summary>Initial prompts for generation and refinement (Figure 4)</summary>
+**Initial prompts for generation and refinement (Figure 4)**
 
-<img src="figs/initial_prompt.png" width="100%" alt="Phase 1 optimizes the prompt. Phase 2 evaluates the generated image and decides whether to refine it."/>
-</details>
+<div align="center">
+  <img src="figs/initial_prompt.png" width="100%" alt="Phase 1 optimizes the prompt. Phase 2 evaluates the generated image and decides whether to refine it."/>
+</div>
 
 ## Experimental Results
 
@@ -38,23 +38,25 @@ The paper reports results on six in-distribution and four out-of-distribution be
   <img src="figs/generator_comparison.png" width="100%" alt="Figure 2. Playground, savanna and geometric scenes generated with and without AdaPilot"/>
 </div>
 
-<details>
-<summary>Cross-generator transfer on four unseen generators (Figures 5 and 6)</summary>
+**Cross-generator transfer on four unseen generators (Figures 5 and 6)**
 
 Average scores on out-of-distribution datasets
 
-<img src="figs/ood_radar_4.png" width="100%" alt="Scores with AdaPilot improve by 2.50 points on FLUX.2, 3.66 on LongCat, 2.49 on Ovis and 2.48 on Z-Image"/>
+<div align="center">
+  <img src="figs/ood_radar_4.png" width="100%" alt="Scores with AdaPilot improve by 2.50 points on FLUX.2, 3.66 on LongCat, 2.49 on Ovis and 2.48 on Z-Image"/>
+</div>
 
 Average scores on in-distribution datasets
 
-<img src="figs/id_avg_bar.png" width="80%" alt="In-distribution scores with and without AdaPilot for the same four generators"/>
-</details>
+<div align="center">
+  <img src="figs/id_avg_bar.png" width="80%" alt="In-distribution scores with and without AdaPilot for the same four generators"/>
+</div>
 
-<details>
-<summary>Scores across three rounds on all ten benchmarks (Figure 7)</summary>
+**Scores across three rounds on all ten benchmarks (Figure 7)**
 
-<img src="figs/rounds.png" width="100%" alt="AdaPilot scores by round. Stars and dashed lines mark the best-of-N baseline."/>
-</details>
+<div align="center">
+  <img src="figs/rounds.png" width="100%" alt="AdaPilot scores by round. Stars and dashed lines mark the best-of-N baseline."/>
+</div>
 
 **Comparison with baselines.** The prompt asks for a balloon on the right of a butterfly.
 
